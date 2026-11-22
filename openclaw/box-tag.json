@@ -8,7 +8,7 @@
         "CMD [\"openclaw\", \"gateway\", \"run\", \"--allow-unconfigured\"]"
       ],
       "commit": true,
-      "image": "node:25",
+      "image": "node:26",
       "type": "docker"
     }
   ],
