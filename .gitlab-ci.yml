@@ -244,6 +244,23 @@ build:docker:openclaw:
   except:
     - triggers
 
+build:docker:junie:
+  stage: build
+  script:
+    - packer version
+    - pushd junie
+    - TAG=$(sh ./fetch_latest_junie_version.sh)
+    - echo 'TAG - ' $TAG
+    - make build TAG=$TAG
+    - DOCKER_TOKEN=$DOCKER_HUB_TOKEN packer build --var docker_tag=$TAG box.json
+  tags:
+    - packer
+  only:
+    changes:
+      - "junie/*"
+  except:
+    - triggers
+
 clean:
   stage: clean
   when: always
