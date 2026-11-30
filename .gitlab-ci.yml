@@ -263,6 +263,22 @@ build:docker:junie:
   except:
     - triggers
 
+build:docker:hookdump:
+  stage: build
+  script:
+    - cd hookdump
+    - git clone https://github.com/orangekame3/hookdump.git
+    - packer version
+    - packer init .
+    - DOCKER_TOKEN=$DOCKER_HUB_TOKEN packer build --var docker_tag=latest box.pkr.hcl
+  tags:
+    - packer
+  only:
+    changes:
+      - "hookdump/*"
+  except:
+    - triggers
+
 clean:
   stage: clean
   when: always
