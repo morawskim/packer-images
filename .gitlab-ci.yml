@@ -253,6 +253,8 @@ build:docker:junie:
     - echo 'TAG - ' $TAG
     - make build TAG=$TAG
     - DOCKER_TOKEN=$DOCKER_HUB_TOKEN packer build --var docker_tag=$TAG box.json
+    - make build-cr
+    - DOCKER_TOKEN=$DOCKER_HUB_TOKEN packer build --var docker_tag=$TAG box-cr.json
   tags:
     - packer
   only:
